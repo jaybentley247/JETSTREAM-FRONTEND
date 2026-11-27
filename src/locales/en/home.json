@@ -1,10 +1,10 @@
 {
   "documentTitle": "Jetstream Express | Track your package",
   "hero": {
-    "eyebrow": "International parcel & freight logistics",
-    "title": "Every shipment, <highlight>accounted</highlight> for.",
-    "intro": "Jetstream Express moves parcels and freight across borders and records every handover along the way. Enter your tracking number to see where your shipment is and what happens next.",
-    "numberHint": "Tracking numbers start with <code>JTS</code> and appear on your receipt and shipping confirmation.",
+    "eyebrow": "Parcel & freight, across every border",
+    "title": "Your shipment, <highlight>in safe hands</highlight> every mile.",
+    "intro": "From pickup to doorstep, Jetstream Express carries your parcels and freight across borders and logs every handover on the way. Enter your tracking number to see exactly where it is and what comes next.",
+    "numberHint": "Your tracking number starts with <code>JTS</code>. You'll find it on your receipt and shipping confirmation.",
     "diagramTitle": "How a shipment moves",
     "diagramBadge": "Illustration",
     "pausePhotos": "Pause background photos",

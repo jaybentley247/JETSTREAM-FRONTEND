@@ -18,7 +18,7 @@ test.describe('Stage 2: homepage', () => {
   test('renders every required section', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle(/Jetstream Express/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Every shipment');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Your shipment');
 
     for (const name of [
       'A logistics partner that keeps the record straight.',

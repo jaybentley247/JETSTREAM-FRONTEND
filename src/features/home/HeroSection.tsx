@@ -27,14 +27,14 @@ export function HeroSection() {
             <span className="size-1.5 rounded-full bg-signal" aria-hidden />
             {t('hero.eyebrow')}
           </p>
-          <h1 id="hero-title" className="type-display text-[2.6rem] sm:text-6xl xl:text-[4.4rem]">
+          <h1 id="hero-title" className="type-hero text-[2.8rem] sm:text-[4rem] xl:text-[4.9rem]">
             <Trans
               t={t}
               i18nKey="hero.title"
-              components={{ highlight: <span className="text-white" /> }}
+              components={{ highlight: <em className="text-white" /> }}
             />
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">{t('hero.intro')}</p>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">{t('hero.intro')}</p>
         </div>
 
         <div data-testid="hero-tracking-panel" className="w-full max-w-2xl lg:justify-self-end">
