@@ -1,0 +1,456 @@
+/*
+ * Start-up loader. Shown by index.html before any JavaScript runs, removed by
+ * boot-loader.js once the app signals "app:ready" (see src/main.tsx).
+ * Lives in /public (not inline) so the strict Content-Security-Policy holds.
+ */
+.bl {
+  --bl-bg: #f5f2eb;
+  --bl-ink: #0b1626;
+  --bl-muted: #6b7686;
+  --bl-line: rgba(11, 22, 38, 0.1);
+  --bl-grid: rgba(11, 22, 38, 0.05);
+  --bl-signal: #ff5a1f;
+  --bl-ok: #146c46;
+  --bl-mono:
+    'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --bl-sans:
+    'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--bl-ink);
+  background-color: var(--bl-bg);
+  background-image:
+    radial-gradient(ellipse at center, transparent 0%, transparent 45%, var(--bl-bg) 85%),
+    linear-gradient(var(--bl-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bl-grid) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    32px 32px,
+    32px 32px;
+  background-position: center;
+  font-family: var(--bl-sans);
+  transition:
+    opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.6s,
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .bl {
+  --bl-bg: #081522;
+  --bl-ink: #e6edf7;
+  --bl-muted: #93a2b5;
+  --bl-line: rgba(230, 237, 247, 0.12);
+  --bl-grid: rgba(230, 237, 247, 0.045);
+  --bl-ok: #9de3bb;
+}
+
+html.bl-active,
+html.bl-active body {
+  overflow: hidden;
+}
+
+.bl.is-done {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+/* ── Centre stack ─────────────────────────────────────────────────────────── */
+
+.bl-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: min(420px, calc(100vw - 32px));
+}
+
+.bl-scope {
+  position: relative;
+  width: clamp(180px, 46vw, 240px);
+  aspect-ratio: 1;
+}
+
+.bl-scope svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bl-stroke {
+  fill: none;
+  stroke: var(--bl-line);
+  stroke-width: 1;
+}
+
+.bl-globe {
+  fill: none;
+  stroke: var(--bl-muted);
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+
+/* Radar sweep: a soft orange wedge turning around the globe. */
+.bl-sweep {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 300deg,
+    rgba(255, 90, 31, 0.22) 360deg
+  );
+  mask: radial-gradient(circle, #000 69%, transparent 70%);
+  animation: bl-spin 3.2s linear infinite;
+}
+
+.bl-ring {
+  transform-origin: 120px 120px;
+  animation: bl-spin 18s linear infinite;
+}
+
+.bl-ring--reverse {
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+
+.bl-ticks {
+  stroke: var(--bl-muted);
+  stroke-opacity: 0.6;
+  stroke-width: 1;
+}
+
+/* Flight route draws itself, then the plane runs along it. */
+.bl-route {
+  fill: none;
+  stroke: var(--bl-signal);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: bl-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.bl-route-ghost {
+  fill: none;
+  stroke: var(--bl-signal);
+  stroke-opacity: 0.22;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.bl-node {
+  fill: var(--bl-bg);
+  stroke: var(--bl-signal);
+  stroke-width: 1.6;
+}
+
+.bl-pulse {
+  fill: none;
+  stroke: var(--bl-signal);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-pulse 2.4s ease-out infinite;
+}
+
+.bl-pulse--late {
+  animation-delay: 1.2s;
+}
+
+/* The aircraft follows the same curve as the route, in step with the drawing. */
+.bl-plane {
+  fill: var(--bl-signal);
+  offset-path: path('M62 150 Q118 40 182 96');
+  offset-rotate: auto;
+  offset-distance: 0%;
+  animation: bl-fly 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes bl-fly {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  55%,
+  80% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* ── Wordmark ─────────────────────────────────────────────────────────────── */
+
+.bl-brand {
+  text-align: center;
+}
+
+.bl-name {
+  margin: 0;
+  font-size: clamp(18px, 4.6vw, 22px);
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  padding-left: 0.32em; /* optically centre the tracked-out text */
+}
+
+.bl-tag {
+  margin: 6px 0 0;
+  font-family: var(--bl-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bl-muted);
+}
+
+/* ── Progress ─────────────────────────────────────────────────────────────── */
+
+.bl-progress {
+  width: 100%;
+  font-family: var(--bl-mono);
+  font-size: 11px;
+  color: var(--bl-muted);
+}
+
+.bl-progress-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bl-pct {
+  color: var(--bl-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-track {
+  position: relative;
+  height: 2px;
+  background: var(--bl-line);
+  overflow: hidden;
+}
+
+.bl-bar {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(0.02);
+  background: var(--bl-signal);
+  transition: transform 0.25s ease-out;
+}
+
+/* A bright packet that keeps travelling along the bar. */
+.bl-track::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  animation: bl-packet 1.4s ease-in-out infinite;
+}
+
+.bl-log {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  height: 54px; /* three lines */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  line-height: 16px;
+}
+
+.bl-log li {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: bl-line-in 0.25s ease-out both;
+}
+
+.bl-log li:not(:last-child) {
+  opacity: 0.45;
+}
+
+.bl-log .bl-ok {
+  color: var(--bl-ok);
+}
+
+.bl-log .bl-accent {
+  color: var(--bl-signal);
+}
+
+/* ── Corner telemetry ─────────────────────────────────────────────────────── */
+
+.bl-hud {
+  position: absolute;
+  font-family: var(--bl-mono);
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-hud--tl {
+  top: 16px;
+  left: 16px;
+}
+
+.bl-hud--tr {
+  top: 16px;
+  right: 16px;
+  text-align: right;
+}
+
+.bl-hud--bl {
+  bottom: 16px;
+  left: 16px;
+}
+
+.bl-hud--br {
+  bottom: 16px;
+  right: 16px;
+  text-align: right;
+}
+
+.bl-live::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--bl-signal);
+  vertical-align: 1px;
+  animation: bl-blink 1s steps(2, start) infinite;
+}
+
+/* Corner brackets framing the viewport. */
+.bl-frame {
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--bl-muted), var(--bl-muted)) top left / 14px 1px,
+    linear-gradient(var(--bl-muted), var(--bl-muted)) top left / 1px 14px,
+    linear-gradient(var(--bl-muted), var(--bl-muted)) top right / 14px 1px,
+    linear-gradient(var(--bl-muted), var(--bl-muted)) top right / 1px 14px,
+    linear-gradient(var(--bl-muted), var(--bl-muted)) bottom left / 14px 1px,
+    linear-gradient(var(--bl-muted), var(--bl-muted)) bottom left / 1px 14px,
+    linear-gradient(var(--bl-muted), var(--bl-muted)) bottom right / 14px 1px,
+    linear-gradient(var(--bl-muted), var(--bl-muted)) bottom right / 1px 14px;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+}
+
+.bl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .bl-hud--tr,
+  .bl-hud--br {
+    display: none;
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────────── */
+
+@keyframes bl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bl-draw {
+  0% {
+    stroke-dashoffset: 220;
+  }
+  55%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes bl-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes bl-packet {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(420px);
+  }
+}
+
+@keyframes bl-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes bl-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl *,
+  .bl *::before,
+  .bl *::after {
+    animation: none !important;
+  }
+  .bl-route {
+    stroke-dashoffset: 0;
+  }
+  .bl-plane {
+    display: none;
+  }
+  .bl {
+    transition-duration: 0.2s;
+    transform: none !important;
+  }
+}
+
+/* Not the home page (boot-gate.js): never show the loader. */
+.bl-skip .bl {
+  display: none;
+}

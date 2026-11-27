@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Jetstream Express: international shipping, logistics and real-time package tracking."
+    />
+    <meta name="theme-color" content="#081525" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/theme-init.js"></script>
+    <script src="/boot-gate.js"></script>
+    <link rel="stylesheet" href="/boot-loader.css" />
+    <title>Jetstream Express</title>
+  </head>
+  <body>
+    <!-- Start-up loader: styled by /boot-loader.css, removed by /boot-loader.js on "app:ready". -->
+    <div id="boot-loader" class="bl" role="status" aria-live="polite" aria-busy="true">
+      <span class="bl-sr">Loading Jetstream Express…</span>
+      <div class="bl-frame" aria-hidden="true"></div>
+
+      <div class="bl-hud bl-hud--tl" aria-hidden="true">
+        <div class="bl-live">Network link</div>
+        <div data-bl-clock>--:--:-- UTC</div>
+      </div>
+      <div class="bl-hud bl-hud--tr" aria-hidden="true">
+        <div>Node LHR-01</div>
+        <div data-bl-latency>RTT --ms</div>
+      </div>
+      <div class="bl-hud bl-hud--bl" aria-hidden="true">
+        <div>Position</div>
+        <div data-bl-coords>51.4700° N 0.4543° W</div>
+      </div>
+      <div class="bl-hud bl-hud--br" aria-hidden="true">
+        <div>Jetstream OS</div>
+        <div>Build 0.1.0</div>
+      </div>
+
+      <div class="bl-core" aria-hidden="true">
+        <div class="bl-scope">
+          <div class="bl-sweep"></div>
+          <svg viewBox="0 0 240 240" focusable="false">
+            <!-- outer instrument rings -->
+            <g class="bl-ring">
+              <circle
+                class="bl-ticks"
+                cx="120"
+                cy="120"
+                r="108"
+                fill="none"
+                stroke-dasharray="1 6.07"
+              />
+            </g>
+            <g class="bl-ring bl-ring--reverse">
+              <circle class="bl-stroke" cx="120" cy="120" r="116" stroke-dasharray="48 14 6 14" />
+            </g>
+            <circle class="bl-stroke" cx="120" cy="120" r="96" />
+
+            <!-- wireframe globe -->
+            <circle class="bl-globe" cx="120" cy="120" r="78" />
+            <ellipse class="bl-globe" cx="120" cy="120" rx="52" ry="78" />
+            <ellipse class="bl-globe" cx="120" cy="120" rx="24" ry="78" />
+            <line class="bl-globe" x1="120" y1="42" x2="120" y2="198" />
+            <ellipse class="bl-globe" cx="120" cy="120" rx="78" ry="14" />
+            <ellipse class="bl-globe" cx="120" cy="82" rx="68" ry="10" />
+            <ellipse class="bl-globe" cx="120" cy="158" rx="68" ry="10" />
+
+            <!-- crosshair -->
+            <line class="bl-stroke" x1="4" y1="120" x2="30" y2="120" />
+            <line class="bl-stroke" x1="210" y1="120" x2="236" y2="120" />
+            <line class="bl-stroke" x1="120" y1="4" x2="120" y2="30" />
+            <line class="bl-stroke" x1="120" y1="210" x2="120" y2="236" />
+
+            <!-- flight route: origin → destination -->
+            <path id="bl-route-path" class="bl-route-ghost" d="M62 150 Q118 40 182 96" />
+            <path class="bl-route" d="M62 150 Q118 40 182 96" />
+
+            <circle class="bl-pulse" cx="62" cy="150" r="4" />
+            <circle class="bl-pulse bl-pulse--late" cx="182" cy="96" r="4" />
+            <circle class="bl-node" cx="62" cy="150" r="4" />
+            <circle class="bl-node" cx="182" cy="96" r="4" />
+
+            <!-- the aircraft -->
+            <path class="bl-plane" d="M7 0 L-5 -4.5 L-2.5 0 L-5 4.5 Z" />
+          </svg>
+        </div>
+
+        <div class="bl-brand">
+          <p class="bl-name">Jetstream Express</p>
+          <p class="bl-tag">Global logistics network</p>
+        </div>
+
+        <div class="bl-progress">
+          <div class="bl-progress-head">
+            <span>Initializing</span>
+            <span class="bl-pct">002%</span>
+          </div>
+          <div class="bl-track"><div class="bl-bar"></div></div>
+          <ul class="bl-log"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="root"></div>
+    <script src="/boot-loader.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
