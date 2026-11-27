@@ -1,11 +1,12 @@
 import { ROLE_LABELS } from '@jetstream-express/shared';
-import { LayoutDashboard, LifeBuoy, LogOut, Package, Users } from 'lucide-react';
+import { LayoutDashboard, LifeBuoy, LogOut, MessageCircle, Package, Users } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { LogoMark } from '../../components/brand/Logo';
 import { cn } from '../../lib/cn';
 import { ThemeToggle } from '../../theme/ThemeToggle';
 import { useAuth } from './auth-context';
+import { useChatUnread } from './chat/api';
 
 const navLinkClasses = ({ isActive }: { isActive: boolean }) =>
   cn(
@@ -13,10 +14,26 @@ const navLinkClasses = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'bg-white/15 text-white' : 'text-white/85 hover:bg-white/10 hover:text-white',
   );
 
+/** "Live chat" nav link, with the number of chats waiting for an answer. */
+function ChatNavLink({ unread }: { unread: number }) {
+  return (
+    <NavLink to="/admin/chat" className={navLinkClasses}>
+      <MessageCircle aria-hidden className="size-4" /> Live chat
+      {unread > 0 && (
+        <span className="rounded-full bg-signal px-1.5 py-px text-xs font-bold text-[#0b1626]">
+          {unread}
+          <span className="sr-only"> waiting</span>
+        </span>
+      )}
+    </NavLink>
+  );
+}
+
 /** Frame for every signed-in admin page. */
 export function AdminLayout() {
   const { state, signOut, can } = useAuth();
   const [signingOut, setSigningOut] = useState(false);
+  const chatUnread = useChatUnread(state.status === 'authenticated' && can('support:read'));
   if (state.status !== 'authenticated') return null;
   const { admin } = state.info;
 
@@ -54,6 +71,7 @@ export function AdminLayout() {
                 <LifeBuoy aria-hidden className="size-4" /> Support
               </NavLink>
             )}
+            {can('support:read') && <ChatNavLink unread={chatUnread} />}
             {can('admins:read') && (
               <NavLink to="/admin/team" className={navLinkClasses}>
                 <Users aria-hidden className="size-4" /> Team
@@ -100,6 +118,7 @@ export function AdminLayout() {
               <LifeBuoy aria-hidden className="size-4" /> Support
             </NavLink>
           )}
+          {can('support:read') && <ChatNavLink unread={chatUnread} />}
           {can('admins:read') && (
             <NavLink to="/admin/team" className={navLinkClasses}>
               <Users aria-hidden className="size-4" /> Team

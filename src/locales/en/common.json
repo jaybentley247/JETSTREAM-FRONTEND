@@ -46,5 +46,35 @@
     "light": "Light",
     "dark": "Dark",
     "cycle": "Appearance is set to {{current}}. Activate to use {{next}}."
+  },
+  "chat": {
+    "open": "Chat with us",
+    "close": "Close chat",
+    "title": "Live chat",
+    "subtitle": "Our team replies right here.",
+    "intro": "Ask us anything about a shipment or a delivery. Add your email if you’d like us to follow up after you leave.",
+    "name": "Your name",
+    "email": "Email (optional)",
+    "message": "How can we help?",
+    "start": "Start chat",
+    "starting": "Starting…",
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "sending": "Sending…",
+    "you": "You",
+    "team": "Support team",
+    "waiting": "Thanks! A member of our team will reply here shortly.",
+    "ended": "This chat has ended.",
+    "newChat": "Start a new chat",
+    "unavailable": "Live chat isn’t available right now. You can still <link>send us a message</link>.",
+    "invalid": "Please enter your name and a message.",
+    "invalidEmail": "Enter a valid email address, or leave it empty.",
+    "rateLimited": "You’re sending messages too quickly. Please wait a moment.",
+    "sendFailed": "Your message wasn’t sent. Please try again.",
+    "newMessage": "New message",
+    "system": {
+      "closed": "Our team has ended this chat.",
+      "reopened": "Our team has reopened this chat."
+    }
   }
 }

@@ -3,6 +3,7 @@ import { ButtonLink } from '../../components/ui/Button';
 import { AdminHomePage } from '../../pages/admin/AdminHomePage';
 import { AdminLoginPage } from '../../pages/admin/AdminLoginPage';
 import { AdminTeamPage } from '../../pages/admin/AdminTeamPage';
+import { ChatInboxPage } from '../../pages/admin/ChatInboxPage';
 import { ShipmentDetailPage } from '../../pages/admin/ShipmentDetailPage';
 import { EditShipmentPage, NewShipmentPage } from '../../pages/admin/ShipmentFormPages';
 import { ShipmentsListPage } from '../../pages/admin/ShipmentsListPage';
@@ -67,6 +68,22 @@ export default function AdminApp() {
               element={
                 <RequirePermission permission="support:read">
                   <SupportDetailPage />
+                </RequirePermission>
+              }
+            />
+            <Route
+              path="chat"
+              element={
+                <RequirePermission permission="support:read">
+                  <ChatInboxPage />
+                </RequirePermission>
+              }
+            />
+            <Route
+              path="chat/:id"
+              element={
+                <RequirePermission permission="support:read">
+                  <ChatInboxPage />
                 </RequirePermission>
               }
             />

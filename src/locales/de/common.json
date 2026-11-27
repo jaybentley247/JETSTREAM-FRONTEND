@@ -46,5 +46,35 @@
     "light": "Hell",
     "dark": "Dunkel",
     "cycle": "Darstellung: {{current}}. Aktivieren für {{next}}."
+  },
+  "chat": {
+    "open": "Chatten Sie mit uns",
+    "close": "Chat schließen",
+    "title": "Live-Chat",
+    "subtitle": "Unser Team antwortet direkt hier.",
+    "intro": "Fragen Sie uns alles zu einer Sendung oder Zustellung. Geben Sie Ihre E-Mail-Adresse an, wenn wir uns auch später bei Ihnen melden sollen.",
+    "name": "Ihr Name",
+    "email": "E-Mail (optional)",
+    "message": "Wie können wir helfen?",
+    "start": "Chat starten",
+    "starting": "Wird gestartet…",
+    "placeholder": "Nachricht eingeben…",
+    "send": "Senden",
+    "sending": "Wird gesendet…",
+    "you": "Sie",
+    "team": "Support-Team",
+    "waiting": "Danke! Ein Mitglied unseres Teams antwortet Ihnen hier in Kürze.",
+    "ended": "Dieser Chat wurde beendet.",
+    "newChat": "Neuen Chat starten",
+    "unavailable": "Der Live-Chat ist gerade nicht verfügbar. Sie können uns trotzdem <link>eine Nachricht senden</link>.",
+    "invalid": "Bitte geben Sie Ihren Namen und eine Nachricht ein.",
+    "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein oder lassen Sie das Feld leer.",
+    "rateLimited": "Sie senden Nachrichten zu schnell. Bitte warten Sie einen Moment.",
+    "sendFailed": "Ihre Nachricht wurde nicht gesendet. Bitte versuchen Sie es erneut.",
+    "newMessage": "Neue Nachricht",
+    "system": {
+      "closed": "Unser Team hat diesen Chat beendet.",
+      "reopened": "Unser Team hat diesen Chat wieder geöffnet."
+    }
   }
 }

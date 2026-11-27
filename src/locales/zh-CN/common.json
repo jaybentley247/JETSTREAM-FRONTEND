@@ -46,5 +46,35 @@
     "light": "浅色",
     "dark": "深色",
     "cycle": "当前外观：{{current}}。点击切换为{{next}}。"
+  },
+  "chat": {
+    "open": "与我们聊天",
+    "close": "关闭聊天",
+    "title": "在线客服",
+    "subtitle": "我们的团队会在这里回复您。",
+    "intro": "关于货件或派送的任何问题，都可以问我们。如果希望我们在您离开后继续联系，请留下您的邮箱。",
+    "name": "您的姓名",
+    "email": "邮箱（选填）",
+    "message": "请问有什么可以帮您？",
+    "start": "开始聊天",
+    "starting": "正在开始…",
+    "placeholder": "输入消息…",
+    "send": "发送",
+    "sending": "正在发送…",
+    "you": "您",
+    "team": "客服团队",
+    "waiting": "谢谢！我们的团队成员很快会在这里回复您。",
+    "ended": "此聊天已结束。",
+    "newChat": "开始新的聊天",
+    "unavailable": "在线客服暂时不可用。您仍可以<link>给我们留言</link>。",
+    "invalid": "请输入您的姓名和消息。",
+    "invalidEmail": "请输入有效的邮箱地址，或留空。",
+    "rateLimited": "您发送消息太快了，请稍等片刻。",
+    "sendFailed": "您的消息未发送成功，请重试。",
+    "newMessage": "新消息",
+    "system": {
+      "closed": "我们的团队已结束此聊天。",
+      "reopened": "我们的团队已重新开启此聊天。"
+    }
   }
 }

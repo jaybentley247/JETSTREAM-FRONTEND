@@ -46,5 +46,35 @@
     "light": "Clair",
     "dark": "Sombre",
     "cycle": "Apparence : {{current}}. Activer pour passer à {{next}}."
+  },
+  "chat": {
+    "open": "Discutez avec nous",
+    "close": "Fermer le chat",
+    "title": "Chat en direct",
+    "subtitle": "Notre équipe vous répond ici même.",
+    "intro": "Posez-nous toutes vos questions sur un envoi ou une livraison. Indiquez votre e-mail si vous souhaitez que nous vous recontactions après votre départ.",
+    "name": "Votre nom",
+    "email": "E-mail (facultatif)",
+    "message": "Comment pouvons-nous vous aider ?",
+    "start": "Démarrer le chat",
+    "starting": "Démarrage…",
+    "placeholder": "Écrivez un message…",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "you": "Vous",
+    "team": "Équipe d’assistance",
+    "waiting": "Merci ! Un membre de notre équipe vous répondra ici sous peu.",
+    "ended": "Ce chat est terminé.",
+    "newChat": "Démarrer un nouveau chat",
+    "unavailable": "Le chat en direct n’est pas disponible pour le moment. Vous pouvez quand même <link>nous envoyer un message</link>.",
+    "invalid": "Indiquez votre nom et un message.",
+    "invalidEmail": "Saisissez une adresse e-mail valide, ou laissez le champ vide.",
+    "rateLimited": "Vous envoyez des messages trop rapidement. Patientez un instant.",
+    "sendFailed": "Votre message n’a pas été envoyé. Veuillez réessayer.",
+    "newMessage": "Nouveau message",
+    "system": {
+      "closed": "Notre équipe a mis fin à ce chat.",
+      "reopened": "Notre équipe a rouvert ce chat."
+    }
   }
 }

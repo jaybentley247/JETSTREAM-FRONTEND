@@ -31,10 +31,12 @@ export function HeroSection() {
             <Trans
               t={t}
               i18nKey="hero.title"
-              components={{ highlight: <em className="text-white" /> }}
+              components={{ highlight: <span className="text-white" /> }}
             />
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">{t('hero.intro')}</p>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
+            {t('hero.intro')}
+          </p>
         </div>
 
         <div data-testid="hero-tracking-panel" className="w-full max-w-2xl lg:justify-self-end">

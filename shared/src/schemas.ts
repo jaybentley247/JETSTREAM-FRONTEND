@@ -6,6 +6,7 @@
  * simple checks in tracking-number.ts) doesn't have to ship the Zod library.
  */
 import { z } from 'zod';
+import { CHAT_MESSAGE_MAX_LENGTH, CHAT_STATUSES, CHAT_VIEWS } from './chat.js';
 import { SHIPMENT_SORTS, SHIPMENT_VIEWS } from './admin-shipments.js';
 import { ADMIN_ROLES } from './permissions.js';
 import { SHIPPING_METHODS } from './shipping-methods.js';
@@ -339,3 +340,51 @@ export const shipmentListQuerySchema = z.object({
   pageSize: z.preprocess(blankToUndefined, z.coerce.number().int().min(1).max(100).default(25)),
 });
 export type ShipmentListQuery = z.output<typeof shipmentListQuerySchema>;
+
+// ── Live chat ────────────────────────────────────────────────────────────────
+
+const chatText = z
+  .string({ error: 'Message is required.' })
+  .trim()
+  .min(1, 'Message is required.')
+  .max(
+    CHAT_MESSAGE_MAX_LENGTH,
+    `Message must be ${CHAT_MESSAGE_MAX_LENGTH.toLocaleString('en')} characters or fewer.`,
+  );
+
+/** POST /api/chat/conversations: the visitor starts a chat. */
+export const chatStartSchema = z.object({
+  name: text(120, 'Name'),
+  /** Optional: lets staff follow up by email after the visitor leaves. */
+  email: optionalEmail,
+  message: chatText,
+  /** The website page the chat was started from, e.g. "/en/track". */
+  pagePath: z
+    .string()
+    .trim()
+    .max(300)
+    .regex(/^\/[^\s]*$/, 'Not a page path.')
+    .nullish()
+    .transform((v) => v ?? null),
+});
+export type ChatStartInput = z.input<typeof chatStartSchema>;
+
+/** A message from the visitor or from staff. */
+export const chatMessageSchema = z.object({ body: chatText });
+export type ChatMessageInput = z.input<typeof chatMessageSchema>;
+
+/** ?after=<ISO time>: only messages from that time on (for polling). */
+export const chatAfterQuerySchema = z.object({
+  after: z.preprocess(blankToUndefinedValue, z.iso.datetime({ offset: true }).optional()),
+});
+
+/** Query string of GET /api/admin/chat. */
+export const chatListQuerySchema = z.object({
+  view: z.preprocess(blankToUndefinedValue, z.enum(CHAT_VIEWS).default('open')),
+});
+
+/** Staff close or reopen a conversation. */
+export const chatUpdateSchema = z.object({
+  status: z.enum(CHAT_STATUSES, { error: 'Choose open or closed.' }),
+});
+export type ChatUpdateInput = z.input<typeof chatUpdateSchema>;

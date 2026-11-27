@@ -1,4 +1,5 @@
 export * from './admin-shipments.js';
+export * from './chat.js';
 export * from './journey.js';
 export * from './locales.js';
 export * from './permissions.js';

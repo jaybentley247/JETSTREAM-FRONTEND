@@ -46,5 +46,35 @@
     "light": "Claro",
     "dark": "Oscuro",
     "cycle": "Apariencia: {{current}}. Activa para cambiar a {{next}}."
+  },
+  "chat": {
+    "open": "Chatea con nosotros",
+    "close": "Cerrar chat",
+    "title": "Chat en vivo",
+    "subtitle": "Nuestro equipo responde aquí mismo.",
+    "intro": "Pregúntanos lo que quieras sobre un envío o una entrega. Añade tu correo si quieres que te respondamos después de salir.",
+    "name": "Tu nombre",
+    "email": "Correo electrónico (opcional)",
+    "message": "¿En qué podemos ayudarte?",
+    "start": "Iniciar chat",
+    "starting": "Iniciando…",
+    "placeholder": "Escribe un mensaje…",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "you": "Tú",
+    "team": "Equipo de soporte",
+    "waiting": "¡Gracias! Un miembro de nuestro equipo te responderá aquí en breve.",
+    "ended": "Este chat ha terminado.",
+    "newChat": "Iniciar un chat nuevo",
+    "unavailable": "El chat en vivo no está disponible ahora. Aun así puedes <link>enviarnos un mensaje</link>.",
+    "invalid": "Escribe tu nombre y un mensaje.",
+    "invalidEmail": "Escribe un correo electrónico válido o deja el campo vacío.",
+    "rateLimited": "Estás enviando mensajes demasiado rápido. Espera un momento.",
+    "sendFailed": "Tu mensaje no se envió. Inténtalo de nuevo.",
+    "newMessage": "Mensaje nuevo",
+    "system": {
+      "closed": "Nuestro equipo ha cerrado este chat.",
+      "reopened": "Nuestro equipo ha vuelto a abrir este chat."
+    }
   }
 }
